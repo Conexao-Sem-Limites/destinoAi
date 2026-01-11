@@ -6,7 +6,6 @@ interface ResultProps {
   recommendation: Recommendation;
   answers: UserAnswers;
   onReset: () => void;
-  onSimulate?: () => void;
 }
 
 const ResultCard: React.FC<{ icon: string; title: string; children: React.ReactNode; color: string; delayClass: string; tooltip?: string }> = ({ icon, title, children, color, delayClass, tooltip }) => (
@@ -47,7 +46,7 @@ const CityBadge: React.FC<{ city: CityDetail; isIreland: boolean }> = ({ city, i
   </div>
 );
 
-const Result: React.FC<ResultProps> = ({ recommendation, answers, onReset, onSimulate }) => {
+const Result: React.FC<ResultProps> = ({ recommendation, answers, onReset }) => {
   const isIrelandOnly = recommendation.country === 'Irlanda';
   const nome = answers.nome || 'Explorador(a)';
   const primeiroNome = nome.split(' ')[0];
@@ -107,28 +106,6 @@ Gostaria de agendar uma consultoria gratuita para tirar meus planos do papel!`;
                </div>
             </div>
           </div>
-        </div>
-
-        {/* AI Survival Simulation CTA */}
-        <div className="px-6 md:px-16 mt-[-40px] relative z-20">
-          <button 
-            onClick={onSimulate}
-            className="w-full bg-white dark:bg-slate-900 border-2 border-blue-500 p-6 md:p-8 rounded-[2.5rem] shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 group hover:bg-blue-50 transition-all duration-500"
-          >
-            <div className="flex items-center gap-6 text-left">
-              <div className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center text-3xl group-hover:rotate-12 transition-transform">🚀</div>
-              <div>
-                <h3 className="text-blue-600 font-black text-xl md:text-2xl uppercase tracking-tighter">AI Survival Simulation</h3>
-                <p className="text-slate-500 text-sm font-medium">Veja como será sua primeira semana real com base na IA.</p>
-              </div>
-            </div>
-            <div className="bg-blue-600 text-white font-black px-8 py-4 rounded-2xl group-hover:scale-105 transition-transform flex items-center gap-2">
-              SIMULAR AGORA
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-            </div>
-          </button>
         </div>
 
         <div className="px-6 md:px-16 py-12">
