@@ -3,15 +3,13 @@ import React, { useState, useEffect } from 'react';
 import Welcome from './components/Welcome';
 import Quiz from './components/Quiz';
 import Result from './components/Result';
-import Simulation from './components/Simulation';
 import { UserAnswers, Recommendation } from './types';
 import { calculateRecommendation } from './services/logic';
 
 enum ViewState {
   WELCOME,
   QUIZ,
-  RESULT,
-  SIMULATION
+  RESULT
 }
 
 const Header: React.FC<{ theme: 'light' | 'dark'; onToggleTheme: () => void }> = ({ theme, onToggleTheme }) => {
@@ -93,10 +91,6 @@ const App: React.FC = () => {
     setView(ViewState.RESULT);
   };
 
-  const handleSimulate = () => {
-    setView(ViewState.SIMULATION);
-  };
-
   const reset = () => {
     setView(ViewState.WELCOME);
     setResult(null);
@@ -124,15 +118,6 @@ const App: React.FC = () => {
                 recommendation={result} 
                 answers={answers} 
                 onReset={reset} 
-                onSimulate={handleSimulate}
-              />
-            )}
-
-            {view === ViewState.SIMULATION && result && (
-              <Simulation 
-                answers={answers} 
-                recommendation={result} 
-                onBack={() => setView(ViewState.RESULT)} 
               />
             )}
           </div>
