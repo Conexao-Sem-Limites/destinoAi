@@ -1,0 +1,5 @@
+{
+  "name": "Destino AI",
+  "description": "Uma ferramenta interativa para descobrir o destino de intercâmbio ideal (Portugal ou Irlanda) com base no seu perfil, orçamento e objetivos pessoais.",
+  "requestFramePermissions": []
+}
